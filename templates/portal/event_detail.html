@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} — Отчет{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container detail-container">
+        <div class="detail-header">
+            <div>
+                <h1>{{ event.title }}</h1>
+                <p class="muted">Статус: <span class="status status-{{ event.status }}">{{ event.get_status_display }}</span></p>
+                {% if event.event_date %}<p class="muted">Дата события: {{ event.event_date|date:"d.m.Y" }}</p>{% endif %}
+            </div>
+        </div>
+        <div class="detail-section">
+            <h2>Локация</h2>
+            <p>{{ event.location|default:"—" }}</p>
+        </div>
+        <div class="detail-section">
+            <h2>Описание</h2>
+            <p>{{ event.summary|linebreaksbr }}</p>
+        </div>
+        <div class="detail-section">
+            <h2>Итоги</h2>
+            <p>{{ event.outcome|linebreaksbr }}</p>
+        </div>
+        {% if event.admin_notes %}
+        <div class="card">
+            <h3>Заметки администрации</h3>
+            <p>{{ event.admin_notes|linebreaksbr }}</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

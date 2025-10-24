@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Twist of Fate{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnHkG6Z8zY+Q4QZyP9N0wGDbVS9KfA6Bs+KAzN0sa1+lC1F8Qn6ZJAEbQrI6VlzKcJsteVEh9xAJZxkh5f3c1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a class="brand" href="{% url 'home' %}">Twist of Fate</a>
+            <nav class="nav">
+                <a href="{% url 'home' %}">Главная</a>
+                <a href="{% url 'dashboard' %}">Личный кабинет</a>
+                <a href="#features">Система сервера</a>
+                <a href="#score">Критерии анкеты</a>
+            </nav>
+            <div class="auth-controls">
+                {% if user.is_authenticated %}
+                    <span class="welcome">Привет, {{ user.username }}!</span>
+                    <a class="btn btn-secondary" href="{% url 'logout' %}">Выйти</a>
+                {% else %}
+                    <a class="btn btn-secondary" href="{% url 'login' %}">Войти</a>
+                    <a class="btn btn-primary" href="{% url 'register' %}">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    {% if messages %}
+    <div class="container message-container">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>Twist of Fate</h3>
+                <p>Авторский ролевой сервер по вселенной World of Warcraft.</p>
+            </div>
+            <div>
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="{% url 'home' %}">Главная</a></li>
+                    <li><a href="{% url 'dashboard' %}">Личный кабинет</a></li>
+                    <li><a href="#features">Особенности</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Связь</h4>
+                <p>Discord: <strong>TwistOfFate</strong></p>
+                <p>Email: <a href="mailto:support@twistoffate.com">support@twistoffate.com</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">© {% now "Y" %} Twist of Fate. Все права защищены.</div>
+    </footer>
+</body>
+</html>

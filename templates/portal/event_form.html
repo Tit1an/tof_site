@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Новый отчет — Twist of Fate{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container form-container">
+        <h1>Отчет о событии</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="form-grid">
+                {% for field in form %}
+                <div class="form-field {% if field.errors %}has-error{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Отправить</button>
+                <a class="btn" href="{% url 'dashboard' %}">Отмена</a>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

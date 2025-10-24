@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет — Twist of Fate{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1>Личный кабинет</h1>
+        <p>Управляйте своими персонажами и отчетами о событиях.</p>
+        <div class="dashboard-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Мои анкеты</h2>
+                    <a class="btn btn-primary" href="{% url 'character_create' %}"><i class="fa-solid fa-plus"></i> Новая анкета</a>
+                </div>
+                {% if characters %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Персонаж</th>
+                            <th>Статус</th>
+                            <th>Дата обновления</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for character in characters %}
+                        <tr>
+                            <td>{{ character.roleplay_name }}</td>
+                            <td class="status status-{{ character.status }}">{{ character.get_status_display }}</td>
+                            <td>{{ character.updated_at|date:"d.m.Y H:i" }}</td>
+                            <td>
+                                <a class="btn btn-sm" href="{% url 'character_detail' character.pk %}">Открыть</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="empty">У вас пока нет созданных анкет.</p>
+                {% endif %}
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Отчеты о событиях</h2>
+                    <a class="btn btn-secondary" href="{% url 'event_create' %}"><i class="fa-solid fa-scroll"></i> Новый отчет</a>
+                </div>
+                {% if events %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Название</th>
+                            <th>Статус</th>
+                            <th>Дата события</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for event in events %}
+                        <tr>
+                            <td>{{ event.title }}</td>
+                            <td class="status status-{{ event.status }}">{{ event.get_status_display }}</td>
+                            <td>{% if event.event_date %}{{ event.event_date|date:"d.m.Y" }}{% else %}—{% endif %}</td>
+                            <td>
+                                <a class="btn btn-sm" href="{% url 'event_detail' event.pk %}">Открыть</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="empty">Отчеты ещё не создавались.</p>
+                {% endif %}
+            </div>
+        </div>
+        {% if user.is_staff %}
+        <div class="card admin-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-shield"></i> Инструменты администрации</h2>
+            </div>
+            <p>Вы являетесь сотрудником проекта. Проверьте новые отчеты о событиях и управляйте статусами игроков.</p>
+            <a class="btn btn-primary" href="{% url 'event_moderation' %}">Центр модерации</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}{{ character.roleplay_name }} — Анкета{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container detail-container">
+        <div class="detail-header">
+            <div>
+                <h1>{{ character.roleplay_name }}</h1>
+                <p class="muted">Статус: <span class="status status-{{ character.status }}">{{ character.get_status_display }}</span></p>
+                <p class="muted">Обновлено: {{ character.updated_at|date:"d.m.Y H:i" }}</p>
+            </div>
+            <div class="detail-actions">
+                {% if character.is_editable or user.is_staff %}
+                    <a class="btn btn-secondary" href="{% url 'character_edit' character.pk %}"><i class="fa-solid fa-pen"></i> Редактировать</a>
+                {% endif %}
+                {% if character.status == character.CharacterStatus.DRAFT %}
+                    <a class="btn btn-primary" href="{% url 'character_submit' character.pk %}"><i class="fa-solid fa-paper-plane"></i> Отправить на проверку</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-section">
+                <h2>Общая информация</h2>
+                <dl>
+                    <div><dt>Название анкеты</dt><dd>{{ character.title }}</dd></div>
+                    <div><dt>Игровое имя</dt><dd>{{ character.mechanical_name }}</dd></div>
+                    <div><dt>Ролевое имя</dt><dd>{{ character.roleplay_name }}</dd></div>
+                    <div><dt>Раса</dt><dd>{{ character.race }}</dd></div>
+                    <div><dt>Народность</dt><dd>{{ character.nationality|default:"—" }}</dd></div>
+                    <div><dt>Пол</dt><dd>{{ character.gender }}</dd></div>
+                    <div><dt>Возраст</dt><dd>{{ character.age }}</dd></div>
+                    <div><dt>Класс</dt><dd>{{ character.character_class }}</dd></div>
+                    <div><dt>Субклассы</dt><dd>{{ character.subclasses|default:"—" }}</dd></div>
+                    <div><dt>Профессии</dt><dd>{{ character.professions|linebreaksbr }}</dd></div>
+                    <div><dt>Союзники и питомцы</dt><dd>{{ character.allies_and_pets|default:"—"|linebreaksbr }}</dd></div>
+                </dl>
+            </div>
+            <div class="detail-section">
+                <h2>Ресурсы и навыки</h2>
+                <dl>
+                    <div><dt>Имущество</dt><dd>{{ character.property_description|default:"—"|linebreaksbr }}</dd></div>
+                    <div><dt>НПС охранники</dt><dd>{{ character.guard_npcs|default:"—" }}</dd></div>
+                    <div><dt>НПС работники</dt><dd>{{ character.worker_npcs|default:"—" }}</dd></div>
+                    <div><dt>Рабы</dt><dd>{{ character.slaves|default:"—" }}</dd></div>
+                    <div><dt>Навыки</dt><dd>{{ character.skills|default:"—"|linebreaksbr }}</dd></div>
+                    <div><dt>Языки</dt><dd>{{ character.languages|default:"—"|linebreaksbr }}</dd></div>
+                    <div><dt>Титулы и звания</dt><dd>{{ character.titles|default:"—"|linebreaksbr }}</dd></div>
+                    <div><dt>Религия</dt><dd>{{ character.religion|default:"—"|linebreaksbr }}</dd></div>
+                    <div><dt>Предметы экипировки</dt><dd>{{ character.equipment|default:"—"|linebreaksbr }}</dd></div>
+                    <div><dt>Запрашиваемые монеты</dt><dd>{{ character.requested_currency|default:"—" }}</dd></div>
+                </dl>
+            </div>
+            <div class="detail-section">
+                <h2>Описание персонажа</h2>
+                <article>
+                    <h3>Внешность</h3>
+                    <p>{{ character.appearance|linebreaksbr }}</p>
+                    <h3>Характер</h3>
+                    <p>{{ character.personality|linebreaksbr }}</p>
+                    <h3>Социальная позиция</h3>
+                    <p>{{ character.social_position|linebreaksbr }}</p>
+                </article>
+            </div>
+            <div class="detail-section">
+                <h2>Владение и история</h2>
+                <article>
+                    <h3>Описание владения</h3>
+                    <p>{{ character.ownership_details|linebreaksbr }}</p>
+                    <h3>История персонажа</h3>
+                    <p>{{ character.history|linebreaksbr }}</p>
+                </article>
+            </div>
+        </div>
+
+        <div class="card evaluation">
+            <h2>Результаты оценки</h2>
+            <div class="evaluation-grid">
+                <div>
+                    <p><strong>Полученные баллы:</strong> {{ character.total_points }}</p>
+                    <p><strong>Требуемые баллы:</strong> {{ character.required_points }}</p>
+                </div>
+                <div>
+                    <p><strong>Ранг:</strong> {{ character.rank|default:"—" }}</p>
+                    <p><strong>Вердикт:</strong> {{ character.verdict|default:"—" }}</p>
+                </div>
+            </div>
+            <p>{{ character.evaluation_summary|default:"Комментарий модератора будет отображен здесь."|linebreaksbr }}</p>
+        </div>
+
+        <div class="score-reference">
+            <h2>Памятка по критериям</h2>
+            <p>Используйте таблицу ниже для сверки заполнения анкеты.</p>
+            <div class="score-table">
+                {% for block in score_reference %}
+                <div class="score-block">
+                    <h3>{{ block.section }}</h3>
+                    {% if block.notes %}<p class="notes">{{ block.notes }}</p>{% endif %}
+                    <table>
+                        <tbody>
+                            {% for row in block.rows %}
+                            <tr>
+                                <td>{{ row.label }}</td>
+                                <td>{{ row.value }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

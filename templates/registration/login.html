@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Вход — Twist of Fate{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container form-container">
+        <h1>Вход в личный кабинет</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="form-field">
+                <label for="id_username">Имя пользователя</label>
+                {{ form.username }}
+            </div>
+            <div class="form-field">
+                <label for="id_password">Пароль</label>
+                {{ form.password }}
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Войти</button>
+                <p class="muted">Нет аккаунта? <a href="{% url 'register' %}">Создайте его</a>.</p>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
