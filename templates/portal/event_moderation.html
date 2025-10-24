@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Центр модерации — Twist of Fate{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1>Центр модерации</h1>
+        <p>Управляйте отчетами о событиях, отправленными игроками.</p>
+        <div class="moderation-columns">
+            <div class="moderation-card">
+                <h2>Ожидают проверки</h2>
+                {% if pending_events %}
+                    {% for event in pending_events %}
+                    <article class="moderation-item">
+                        <h3>{{ event.title }}</h3>
+                        <p class="muted">От {{ event.user.username }} — {{ event.created_at|date:"d.m.Y H:i" }}</p>
+                        <p>{{ event.summary|truncatewords:40 }}</p>
+                        <div class="moderation-actions">
+                            <a class="btn btn-sm" href="{% url 'event_detail' event.pk %}">Открыть</a>
+                            <a class="btn btn-primary btn-sm" href="{% url 'event_change_status' event.pk 'approved' %}"><i class="fa-solid fa-check"></i> Одобрить</a>
+                            <a class="btn btn-secondary btn-sm" href="{% url 'event_change_status' event.pk 'rejected' %}"><i class="fa-solid fa-xmark"></i> Отклонить</a>
+                        </div>
+                    </article>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty">Нет отчетов, ожидающих модерации.</p>
+                {% endif %}
+            </div>
+            <div class="moderation-card">
+                <h2>Недавние решения</h2>
+                <div class="decision-list">
+                    <h3>Одобренные</h3>
+                    {% if approved_events %}
+                        <ul>
+                            {% for event in approved_events %}
+                            <li><a href="{% url 'event_detail' event.pk %}">{{ event.title }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="empty">Одобренных отчетов пока нет.</p>
+                    {% endif %}
+                    <h3>Отклоненные</h3>
+                    {% if rejected_events %}
+                        <ul>
+                            {% for event in rejected_events %}
+                            <li><a href="{% url 'event_detail' event.pk %}">{{ event.title }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="empty">Отклоненных отчетов пока нет.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

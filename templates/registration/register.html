@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — Twist of Fate{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container form-container">
+        <h1>Создание аккаунта</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div class="form-grid">
+                {% for field in form %}
+                <div class="form-field {% if field.errors %}has-error{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Зарегистрироваться</button>
+                <p class="muted">Уже есть аккаунт? <a href="{% url 'login' %}">Войдите</a>.</p>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
